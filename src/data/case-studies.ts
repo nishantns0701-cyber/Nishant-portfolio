@@ -1,3 +1,5 @@
+import { withBasePath } from "@/data/portfolio";
+
 export interface CaseStudyMetric {
   label: string;
   value: string;
@@ -460,7 +462,7 @@ export const NEPTUNE_CASE_STUDIES: CaseStudyItem[] = [
     scope: "Neptune Group Domain",
     featured: true,
     clientName: "Neptune India Limited",
-    logo: "/images/logos/neptune-india.png",
+    logo: withBasePath("/images/logos/neptune-india.png"),
     logoAlt: "Neptune India Limited official logo",
     roleTitle: "SEO & Performance Marketing",
     tagline:
@@ -616,7 +618,7 @@ export const NEPTUNE_CASE_STUDIES: CaseStudyItem[] = [
     scope: "Neptune Group Domain",
     featured: true,
     clientName: "Neptune Automatic Pvt. Ltd.",
-    logo: "/images/logos/neptune-automatic.png",
+    logo: withBasePath("/images/logos/neptune-automatic.png"),
     logoAlt: "Neptune Automatic Pvt. Ltd. official logo",
     roleTitle: "SEO & Performance Marketing",
     tagline:

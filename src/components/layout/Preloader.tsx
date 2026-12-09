@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { withBasePath } from "@/data/portfolio";
 
 export function Preloader() {
   const prefersReducedMotion = useReducedMotion();
@@ -33,7 +34,7 @@ export function Preloader() {
               className="relative flex h-28 w-[204px] items-center justify-center"
             >
               <Image
-                src="/images/brand/ns-logo.png"
+                src={withBasePath("/images/brand/ns-logo.png")}
                 alt="Nishant Sharma NS Logo"
                 fill
                 preload={true}

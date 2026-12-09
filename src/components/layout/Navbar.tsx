@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, X, ArrowUpRight } from "lucide-react";
-import { PERSONAL_INFO } from "@/data/portfolio";
+import { PERSONAL_INFO, withBasePath } from "@/data/portfolio";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 
 const NAV_LINKS = [
@@ -92,7 +92,7 @@ export function Navbar() {
           >
             <span className="relative flex h-12 w-[92px] sm:h-14 sm:w-[112px] shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
               <Image
-                src="/images/brand/ns-logo.png"
+                src={withBasePath("/images/brand/ns-logo.png")}
                 alt="Nishant Sharma NS Logo"
                 width={224}
                 height={123}

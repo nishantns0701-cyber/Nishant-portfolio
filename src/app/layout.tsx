@@ -5,7 +5,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
-import { PERSONAL_INFO } from "@/data/portfolio";
+import { PERSONAL_INFO, withBasePath } from "@/data/portfolio";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 const spaceGrotesk = Space_Grotesk({
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     siteName: "Nishant Sharma Portfolio",
     images: [
       {
-        url: "/images/profile/nishant-sharma.jpg",
+        url: withBasePath("/images/profile/nishant-sharma.jpg"),
         width: 768,
         height: 1024,
         alt: "Nishant Sharma - Digital Marketing Executive",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     title: "Nishant Sharma | Digital Marketing Executive & SEO Specialist",
     description:
       "Digital Marketing Executive specializing in SEO, Google Ads, Meta Ads, website optimization, and performance marketing.",
-    images: ["/images/profile/nishant-sharma.jpg"],
+    images: [withBasePath("/images/profile/nishant-sharma.jpg")],
   },
   robots: {
     index: true,

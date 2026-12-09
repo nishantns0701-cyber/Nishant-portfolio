@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { LinkedInIcon } from "@/components/icons/BrandIcons";
-import { PERSONAL_INFO } from "@/data/portfolio";
+import { PERSONAL_INFO, withBasePath } from "@/data/portfolio";
 
 export function Footer() {
   const scrollToTop = () => {
@@ -24,7 +24,7 @@ export function Footer() {
             <div className="mb-4">
               <span className="relative inline-flex h-20 w-[152px] items-center justify-center">
                 <Image
-                  src="/images/brand/ns-logo.png"
+                  src={withBasePath("/images/brand/ns-logo.png")}
                   alt="Nishant Sharma Logo"
                   width={304}
                   height={167}

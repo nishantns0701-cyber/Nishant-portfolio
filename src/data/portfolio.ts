@@ -56,6 +56,13 @@ export interface AchievementStat {
   detail: string;
 }
 
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+export function withBasePath(path: string): string {
+  if (!path.startsWith("/") || !BASE_PATH) return path;
+  return `${BASE_PATH}${path}`;
+}
+
 export const PERSONAL_INFO = {
   name: "Nishant Sharma",
   title: "Digital Marketing Executive | SEO Specialist | Performance Marketing",
@@ -70,8 +77,8 @@ export const PERSONAL_INFO = {
   phone: "+91 9319100753",
   phoneHref: "tel:+919319100753",
   linkedin: "https://www.linkedin.com/in/nishant-sharma-2ab610415/",
-  resumeUrl: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/resume/Nishant-Sharma-Resume.pdf`,
-  profileImage: "/images/profile/nishant-sharma.jpg",
+  resumeUrl: withBasePath("/resume/Nishant-Sharma-Resume.pdf"),
+  profileImage: withBasePath("/images/profile/nishant-sharma.jpg"),
   languages: ["English (Professional)", "Hindi (Native)"],
 };
 
