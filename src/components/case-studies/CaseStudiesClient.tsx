@@ -384,7 +384,7 @@ export function CaseStudiesClient() {
       <section className="relative pt-32 pb-20 sm:pt-36 sm:pb-24 overflow-hidden bg-[#05070e]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-cyber-grid opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+          className="pointer-events-none absolute inset-0 bg-cyber-grid opacity-70 [-webkit-mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
         />
         <div
           aria-hidden="true"

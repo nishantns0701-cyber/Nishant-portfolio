@@ -91,9 +91,15 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
-  yOffset = 24,
+  yOffset = 20,
 }: RevealProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const fallback = window.setTimeout(() => setRevealed(true), 1200);
+    return () => window.clearTimeout(fallback);
+  }, []);
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
@@ -101,11 +107,12 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
+      initial={{ opacity: 0.01, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some" }}
+      animate={revealed ? { opacity: 1, y: 0 } : undefined}
+      viewport={{ once: true, amount: 0.01 }}
       transition={{
-        duration: 0.55,
+        duration: 0.5,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -213,11 +220,16 @@ export function TiltCard({
   maxTilt = 6,
 }: TiltCardProps) {
   const prefersReducedMotion = useReducedMotion();
+  const isFinePointer = useSyncExternalStore(
+    subscribeFinePointer,
+    getFinePointerSnapshot,
+    () => false
+  );
   const ref = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !ref.current) return;
+    if (prefersReducedMotion || !isFinePointer || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;

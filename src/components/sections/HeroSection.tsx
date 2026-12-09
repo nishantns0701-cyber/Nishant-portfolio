@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -133,16 +133,28 @@ const FLOATING_SOCIAL_ICONS: FloatingIconConfig[] = [
   },
 ];
 
+function subscribeFinePointerHero(cb: () => void) {
+  const m = window.matchMedia("(pointer: fine)");
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+}
+
+function getFinePointerHero() {
+  return window.matchMedia("(pointer: fine)").matches;
+}
+
 function InteractiveFloatingIcon({
   item,
   pointer,
   stageSize,
   prefersReducedMotion,
+  enableDrag,
 }: {
   item: FloatingIconConfig;
   pointer: { x: number; y: number; active: boolean };
   stageSize: { w: number; h: number };
   prefersReducedMotion: boolean | null;
+  enableDrag: boolean;
 }) {
   const Icon = item.Icon;
   const repelX = useMotionValue(0);
@@ -193,8 +205,8 @@ function InteractiveFloatingIcon({
     >
       <motion.div
         aria-label={item.name}
-        title={`${item.name} — Drag or hover`}
-        drag={!prefersReducedMotion}
+        title={item.name}
+        drag={enableDrag && !prefersReducedMotion}
         dragSnapToOrigin
         dragElastic={0.45}
         dragTransition={{ bounceStiffness: 260, bounceDamping: 18 }}
@@ -212,14 +224,16 @@ function InteractiveFloatingIcon({
             ? undefined
             : { scale: 1.32, rotate: 6, transition: { duration: 0.2 } }
         }
-        whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+        whileTap={prefersReducedMotion ? undefined : { scale: 1.18 }}
         transition={{
           duration: item.dur,
           repeat: Infinity,
           ease: "easeInOut",
           delay: item.delay,
         }}
-        className="cursor-grab active:cursor-grabbing select-none p-2"
+        className={`${
+          enableDrag ? "cursor-grab active:cursor-grabbing" : "cursor-pointer touch-pan-y"
+        } select-none p-2`}
       >
         <Icon className={`h-9 w-9 sm:h-11 sm:w-11 ${item.color}`} />
       </motion.div>
@@ -229,6 +243,11 @@ function InteractiveFloatingIcon({
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const isFinePointer = useSyncExternalStore(
+    subscribeFinePointerHero,
+    getFinePointerHero,
+    () => false
+  );
   const containerRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
@@ -260,12 +279,12 @@ export function HeroSection() {
       id="hero"
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden bg-[#05070e]"
+      className="relative min-h-screen min-h-[100svh] flex items-center pt-28 pb-20 overflow-hidden bg-[#05070e]"
     >
       {/* Background Cyber Grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-cyber-grid opacity-75 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+        className="pointer-events-none absolute inset-0 bg-cyber-grid opacity-75 [-webkit-mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
       />
 
       {/* Mouse-Following Light Effect */}
@@ -438,6 +457,7 @@ export function HeroSection() {
                   pointer={stagePointer}
                   stageSize={stageSize}
                   prefersReducedMotion={prefersReducedMotion}
+                  enableDrag={isFinePointer}
                 />
               ))}
             </div>

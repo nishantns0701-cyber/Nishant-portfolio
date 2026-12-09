@@ -44,28 +44,52 @@ const ThemeContext = createContext<ThemeContextValue>({
 
 const STORAGE_KEY = "ns-portfolio-theme";
 
+function isValidTheme(val: string | null): val is PortfolioTheme {
+  return val === "cyber" || val === "solar" || val === "light";
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<PortfolioTheme>(() => {
-    if (typeof window !== "undefined") {
-      const saved = window.localStorage.getItem(STORAGE_KEY) as PortfolioTheme | null;
-      if (saved && THEME_OPTIONS.some((t) => t.id === saved)) {
-        return saved;
-      }
-    }
-    return "cyber";
-  });
+  const [theme, setThemeState] = useState<PortfolioTheme>("cyber");
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    let initial: PortfolioTheme = "cyber";
+    try {
+      const attr = document.documentElement.getAttribute("data-theme");
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (isValidTheme(saved)) {
+        initial = saved;
+      } else if (isValidTheme(attr)) {
+        initial = attr;
+      }
+    } catch {
+      // Ignore storage restrictions on iOS Private Browsing / WebViews
+    }
+    const id = window.requestAnimationFrame(() => {
+      setThemeState(initial);
+      setHydrated(true);
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
     document.documentElement.setAttribute("data-theme", theme);
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {
       // Ignore storage failures in restricted modes
     }
-  }, [theme]);
+  }, [theme, hydrated]);
 
   const setTheme = (next: PortfolioTheme) => {
     setThemeState(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Ignore storage failures in restricted modes
+    }
   };
 
   return (

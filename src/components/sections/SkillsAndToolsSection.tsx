@@ -159,7 +159,7 @@ export function SkillsAndToolsSection() {
         </div>
 
         {/* Infinite Scrolling Marquee Rows */}
-        <div className="marquee-container relative space-y-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        <div className="marquee-container relative space-y-5 [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           {/* Row 1 */}
           <div className="overflow-hidden">
             <div className="animate-marquee-left gap-4 pr-4">

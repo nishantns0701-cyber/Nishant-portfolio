@@ -7,30 +7,38 @@ import { withBasePath } from "@/data/portfolio";
 
 export function Preloader() {
   const prefersReducedMotion = useReducedMotion();
-  const [visible, setVisible] = useState(true);
+  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
-    const timer = setTimeout(() => setVisible(false), 850);
-    return () => clearTimeout(timer);
+    const raf = window.requestAnimationFrame(() => {
+      setMounted(true);
+      setVisible(true);
+    });
+    const timer = window.setTimeout(() => setVisible(false), 750);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
   }, [prefersReducedMotion]);
 
-  if (prefersReducedMotion) return null;
+  if (!mounted || prefersReducedMotion) return null;
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.45, ease: "easeInOut" } }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#05070e]"
+          exit={{ opacity: 0, transition: { duration: 0.4, ease: "easeInOut" } }}
+          className="pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#05070e]"
           aria-hidden="true"
         >
           <div className="relative flex flex-col items-center gap-5">
             <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
+              initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.3 }}
               className="relative flex h-28 w-[204px] items-center justify-center"
             >
               <Image
@@ -47,7 +55,7 @@ export function Preloader() {
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: "0%" }}
-                transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full w-full bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400"
               />
             </div>
